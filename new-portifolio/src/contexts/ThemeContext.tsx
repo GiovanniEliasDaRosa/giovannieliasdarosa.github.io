@@ -1,8 +1,17 @@
-import { createContext, useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
-const ThemeContext = createContext();
+type ThemeContextValue = {
+  theme: string;
+  setTheme: React.Dispatch<React.SetStateAction<string>>;
+};
 
-function ThemeProvider({ children }) {
+const ThemeContext = React.createContext<ThemeContextValue | undefined>(undefined);
+
+interface ThemeProviderProps {
+  children: React.ReactNode;
+}
+
+function ThemeProvider({ children }: ThemeProviderProps) {
   function tryGetSavedTheme() {
     const savedTheme = localStorage.getItem("theme");
 
@@ -16,10 +25,12 @@ function ThemeProvider({ children }) {
 
   const [theme, setTheme] = useState(tryGetSavedTheme);
   const loadedRef = useRef(false);
-  const timeoutThemeTransitionRef = useRef(null);
+  const timeoutThemeTransitionRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function updateThemeVisualTransition() {
-    clearTimeout(timeoutThemeTransitionRef.current);
+    if (timeoutThemeTransitionRef.current != null) {
+      clearTimeout(timeoutThemeTransitionRef.current);
+    }
     let selectedTheme = theme;
 
     // IF selected theme is auto, get the light/dark prefered
@@ -30,12 +41,12 @@ function ThemeProvider({ children }) {
     document.documentElement.setAttribute("data-theme", selectedTheme);
 
     timeoutThemeTransitionRef.current = setTimeout(() => {
-      document.documentElement.setAttribute("data-chaging-theme", false);
+      document.documentElement.setAttribute("data-chaging-theme", "false");
     }, 750);
   }
 
   const updateThemeVisual = useCallback(() => {
-    document.documentElement.setAttribute("data-chaging-theme", true);
+    document.documentElement.setAttribute("data-chaging-theme", "true");
     // If don't support transition, and don't animate first transition, as is page changing colors
     if (!document.startViewTransition || !loadedRef.current) {
       updateThemeVisualTransition();
