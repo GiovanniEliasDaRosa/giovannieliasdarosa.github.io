@@ -1,12 +1,22 @@
-import { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ThemeContext } from "../../../contexts/ThemeContext";
+import type { ThemeContextValue } from "../../../types";
 import styles from "../Header.module.css";
 
-export default function ThemeButton({ display }) {
-  const { theme, setTheme } = useContext(ThemeContext);
+interface ThemeButtonProps {
+  display: string;
+}
+
+export default function ThemeButton({ display }: ThemeButtonProps) {
+  const themeContext = React.useContext<ThemeContextValue | undefined>(ThemeContext);
+
+  // If no theme context loaded yet wait
+  if (!themeContext) return;
+
+  const { theme, setTheme } = themeContext;
   const [helperText, setHelperText] = useState(`Toggle theme | Current theme: ${theme}`);
 
-  function toggletheme(e) {
+  function toggletheme(e: React.MouseEvent<HTMLButtonElement>) {
     if (theme == "auto") {
       setTheme("dark");
     } else if (theme == "dark") {

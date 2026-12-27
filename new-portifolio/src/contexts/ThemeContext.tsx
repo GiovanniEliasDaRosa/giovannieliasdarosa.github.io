@@ -1,9 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-
-type ThemeContextValue = {
-  theme: string;
-  setTheme: React.Dispatch<React.SetStateAction<string>>;
-};
+import type { ThemeContextValue, ThemeOptions } from "../types";
 
 const ThemeContext = React.createContext<ThemeContextValue | undefined>(undefined);
 
@@ -23,7 +19,7 @@ function ThemeProvider({ children }: ThemeProviderProps) {
     return "auto";
   }
 
-  const [theme, setTheme] = useState(tryGetSavedTheme);
+  const [theme, setTheme] = useState<ThemeOptions>(tryGetSavedTheme);
   const loadedRef = useRef(false);
   const timeoutThemeTransitionRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
