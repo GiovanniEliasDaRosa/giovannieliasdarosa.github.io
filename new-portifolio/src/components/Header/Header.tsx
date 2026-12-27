@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./Header.module.css";
 import ThemeButton from "./partials/ThemeButton";
 
 export default function Header() {
   const [mobile, setMobile] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const dialogRef = useRef();
+  const dialogRef = React.useRef<HTMLDialogElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
-  function toggleMenu(overrideClose) {
+  function toggleMenu(overrideClose: boolean) {
     const dialog = dialogRef.current;
 
     // If no dialog anymore
@@ -71,7 +71,7 @@ export default function Header() {
   }
 
   useEffect(() => {
-    let timeoutUpdateHeader = null;
+    let timeoutUpdateHeader: number | null = null;
 
     function updateHeader() {
       const fontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize);
@@ -92,7 +92,10 @@ export default function Header() {
     }
 
     function debounceHeader() {
-      clearTimeout(timeoutUpdateHeader);
+      // If a timeout to be clean, clear it
+      if (timeoutUpdateHeader) {
+        clearTimeout(timeoutUpdateHeader);
+      }
 
       timeoutUpdateHeader = setTimeout(updateHeader, 150);
     }
