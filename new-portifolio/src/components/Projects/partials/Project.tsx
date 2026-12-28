@@ -1,7 +1,14 @@
+import type React from "react";
+import type { Project } from "../../../types";
 import styles from "./Project.module.css";
 
-export default function Project({ project, ref }) {
-  function formatDate(date) {
+interface ProjectProps {
+  project: Project;
+  ref: React.Ref<HTMLDivElement> | null;
+}
+
+export default function Project({ project, ref }: ProjectProps) {
+  function formatDate(date: string) {
     return new Date(`${date} 00:00:00`).toLocaleString("en-US", {
       year: "numeric",
       month: "short",
@@ -12,8 +19,18 @@ export default function Project({ project, ref }) {
   const imagePath = `/assets/images/cover/resized/${project.image.src}`;
 
   const splitPath = imagePath.match(/(^\S+)(\.\w+$)/);
-  const fileName = splitPath[1];
-  const fileExtension = splitPath[2];
+  let fileName;
+  let fileExtension;
+
+  if (splitPath) {
+    // If a path exists
+    fileName = splitPath[1];
+    fileExtension = splitPath[2];
+  } else {
+    // No path found
+    fileName = "no-img";
+    fileExtension = "no-img";
+  }
 
   return (
     <div className={`${styles.project_card} no_default_styles`} ref={ref}>
