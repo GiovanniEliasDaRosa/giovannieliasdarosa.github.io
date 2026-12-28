@@ -28,7 +28,7 @@ export type Project = {
     lastCommitDate: string;
     commits: number;
   };
-  deployment: string;
+  deployment?: string | null;
   collaborations?: collaboration[];
   meta: {
     role: string;

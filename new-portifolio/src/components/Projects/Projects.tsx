@@ -1,46 +1,60 @@
-import styles from "./Projects.module.css";
+import React, { useCallback, useEffect, useState } from "react";
 import projectsData from "../../data/projects.json";
+import type { Project as ProjectType } from "../../types";
 import Project from "./partials/Project";
-import { useCallback, useEffect, useRef, useState } from "react";
+import styles from "./Projects.module.css";
+
+type sides = {
+  value: number;
+  index: number | null;
+};
 
 export default function Projects() {
-  const projects = [...projectsData].reverse();
+  const projects: ProjectType[] = [...projectsData].reverse();
 
-  const projectContainerRef = useRef(null);
-  const projectsRefs = useRef([]);
+  const projectContainerRef = React.useRef<HTMLDivElement | null>(null);
+  const projectsRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+
   const [index, setIndex] = useState(0);
 
   const [scrolled, setScrolled] = useState("left");
-  const scrollTimeoutRef = useRef(null);
-  const skipSeekRef = useRef(null);
+  const scrollTimeoutRef = React.useRef<number | null>(null);
+  const skipSeekRef = React.useRef<boolean>(false);
 
-  const selectedDotsRef = useRef(null);
-  const indexRef = useRef([]);
-  const dotsRefs = useRef([]);
-  const lastDotRef = useRef(null);
-  const dotsVisualUpdateTimeoutRef = useRef(null);
+  const selectedDotsRef = React.useRef<HTMLDivElement | null>(null);
+  const indexRef = React.useRef<number>(0);
+  const dotsRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
+  const lastDotRef = React.useRef<number | null>(null);
+  const dotsVisualUpdateTimeoutRef = React.useRef<number | null>(null);
 
   const [mobile, setMobile] = useState(false);
 
   // Mark: Carousel
   const updateMask = useCallback(() => {
     const container = projectContainerRef.current;
+    // If there is no container
+    if (!container) return;
+
     let current = container.scrollLeft;
     let scrollMax = container.scrollLeftMax ?? container.scrollWidth - container.clientWidth;
 
     function seekSelected() {
+      if (!container) return;
+
       const middleContainer = container.scrollLeft + container.clientWidth / 2;
-      let betterLeft = {
+      let betterLeft: sides = {
         value: -Infinity,
         index: null,
       };
-      let betterRight = {
+      let betterRight: sides = {
         value: Infinity,
         index: null,
       };
 
       for (let i = 0; i < projectsRefs.current.length; i++) {
         const project = projectsRefs.current[i];
+
+        if (!project) return;
 
         const fromLeft = project.offsetLeft >= container.scrollLeft;
         const fromRight = project.offsetLeft <= container.scrollLeft + container.clientWidth;
@@ -66,11 +80,7 @@ export default function Projects() {
         }
       }
 
-      if (betterLeft.value < betterRight.value) {
-        updateStepVisual(betterRight.index);
-      } else {
-        updateStepVisual(betterLeft.index);
-      }
+      updateStepVisual(Math.max(betterLeft.value, betterRight.value));
     }
 
     if (mobile) {
@@ -110,7 +120,9 @@ export default function Projects() {
   }, [skipSeekRef, mobile]);
 
   const scrolling = useCallback(() => {
-    clearTimeout(scrollTimeoutRef.current);
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
 
     // If want to update mask only
     if (skipSeekRef.current) {
@@ -126,11 +138,13 @@ export default function Projects() {
   }, [scrollTimeoutRef, updateMask]);
 
   const updateStepVisual = useCallback(
-    (step) => {
+    (step: number) => {
       const fontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize);
-      let lastIndex = null;
+      let lastIndex: number = 0;
 
-      clearTimeout(dotsVisualUpdateTimeoutRef.current);
+      if (dotsVisualUpdateTimeoutRef.current) {
+        clearTimeout(dotsVisualUpdateTimeoutRef.current);
+      }
 
       // If has spammed button
       if (lastDotRef.current == null) {
@@ -142,18 +156,18 @@ export default function Projects() {
 
       setIndex(step);
 
-      const lastBounding = dotsRefs[lastIndex];
-      const thisBounding = dotsRefs[step];
+      const previousBounding: HTMLSpanElement | null = dotsRefs.current[lastIndex];
+      const thisBounding: HTMLSpanElement | null = dotsRefs.current[step];
 
-      let left = lastBounding.offsetLeft;
+      // If there not a last bounding or current bouding
+      if (!previousBounding || !thisBounding) return;
 
-      if (lastBounding.offsetLeft > thisBounding.offsetLeft) {
-        left = thisBounding.offsetLeft;
-      }
-
+      const left = Math.min(previousBounding.offsetLeft, thisBounding.offsetLeft);
       const spaces = Math.abs(lastIndex - step);
-
       const fullSize = (spaces * 0.75 + 0.5) * fontSize;
+
+      // If there is not a currently selected dot
+      if (!selectedDotsRef.current) return;
 
       selectedDotsRef.current.style.transition = "none";
 
@@ -162,6 +176,9 @@ export default function Projects() {
       selectedDotsRef.current.setAttribute("data-changing", "false");
 
       setTimeout(() => {
+        // If there is not a currently selected dot
+        if (!selectedDotsRef.current) return;
+
         selectedDotsRef.current.style.transition = `
           left  0.4s 0.25s cubic-bezier(0.2, 0.6, 0.4, 1),
           width 0.4s 0.25s cubic-bezier(0.2, 0.6, 0.4, 1)`;
@@ -171,6 +188,9 @@ export default function Projects() {
       });
 
       dotsVisualUpdateTimeoutRef.current = setTimeout(() => {
+        // If there is not a currently selected dot, or a last dot reference
+        if (!selectedDotsRef.current) return;
+
         selectedDotsRef.current.style.transition = "none";
         lastDotRef.current = null;
       }, 400);
@@ -178,7 +198,7 @@ export default function Projects() {
     [setIndex],
   );
 
-  function clickStep(step) {
+  function clickStep(step: number) {
     // Same position, ignore
     if (index == step) return;
 
@@ -236,10 +256,12 @@ export default function Projects() {
 
   useEffect(() => {
     // Mark: Mobile
-    let timeoutUpdateHeader = null;
+    let timeoutUpdateHeader: number | null = null;
 
     function debounceUpdateCaroseulDisplay() {
-      clearTimeout(timeoutUpdateHeader);
+      if (timeoutUpdateHeader) {
+        clearTimeout(timeoutUpdateHeader);
+      }
 
       timeoutUpdateHeader = setTimeout(updateCaroseulDisplay, 150);
     }
@@ -254,7 +276,9 @@ export default function Projects() {
   }, [updateCaroseulDisplay]);
 
   useEffect(() => {
-    const container = projectContainerRef.current;
+    const container: HTMLDivElement | null = projectContainerRef.current;
+
+    if (!container) return;
 
     container.addEventListener("scroll", scrolling);
 
@@ -278,7 +302,9 @@ export default function Projects() {
               <Project
                 key={project.tittle}
                 project={project}
-                ref={(el) => (projectsRefs.current[i] = el)}
+                ref={(el) => {
+                  projectsRefs.current[i] = el;
+                }}
               />
             );
           })}
@@ -286,9 +312,15 @@ export default function Projects() {
 
         <div className={styles.dots}>
           <div className={styles.selectedDot} ref={selectedDotsRef}></div>
-          {projects.map((project, i) => {
+          {projects.map((_, i) => {
             return (
-              <span key={i} onClick={() => clickStep(i)} ref={(el) => (dotsRefs[i] = el)}></span>
+              <span
+                key={i}
+                onClick={() => clickStep(i)}
+                ref={(el) => {
+                  dotsRefs.current[i] = el;
+                }}
+              ></span>
             );
           })}
         </div>

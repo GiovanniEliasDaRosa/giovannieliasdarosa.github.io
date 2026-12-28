@@ -1,13 +1,12 @@
-import type React from "react";
-import type { Project } from "../../../types";
+import React from "react";
+import type { Project as ProjectType } from "../../../types";
 import styles from "./Project.module.css";
 
 interface ProjectProps {
-  project: Project;
-  ref: React.Ref<HTMLDivElement> | null;
+  project: ProjectType;
 }
 
-export default function Project({ project, ref }: ProjectProps) {
+const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project({ project }, ref) {
   function formatDate(date: string) {
     return new Date(`${date} 00:00:00`).toLocaleString("en-US", {
       year: "numeric",
@@ -127,4 +126,6 @@ export default function Project({ project, ref }: ProjectProps) {
       </div>
     </div>
   );
-}
+});
+
+export default Project;
