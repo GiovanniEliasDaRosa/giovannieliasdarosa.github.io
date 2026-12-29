@@ -240,5 +240,20 @@
       "role": "",
       "year": 2026
     }
+  },
+  {
+    "tittle": "Sonia Salzani Podiatry",
+    "description": "Designed and developed a responsive website for a podiatry practice using React and TypeScript. The site presents the clinic's services, provides a direct WhatsApp channel for inquiries and appointment requests, and uses basic SEO practices to improve search engine discoverability.",
+    "tags": ["React", "TS", "HTML", "CSS"],
+    "type": "Freelancer",
+    "image": {
+      "src": "sonia-salzani-podiatry.png",
+      "alt": "Cover Image for Sonia Salzani Podiatry on Vercel"
+    },
+    "deployment": "https://sonia-salzani-podologa.vercel.app",
+    "meta": {
+      "role": "Freelancer",
+      "year": 2026
+    }
   }
 ]

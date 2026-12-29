@@ -30,7 +30,8 @@
 .contents {
   padding: 0.5em;
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto;
+  grid-auto-rows: auto;
   align-content: start;
   gap: 1.25em;
 }

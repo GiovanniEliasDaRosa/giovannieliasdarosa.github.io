@@ -8,12 +8,12 @@ export default function Hero() {
       <div className={styles.hero_middle}>
         <h1>
           <span>
-            A passionate web developer
+            Junior Front-End Developer
             <span className={styles.hero_blinker}></span>
           </span>
         </h1>
 
-        <p>I create responsive & accessible websites with clean code & UX that feels natural</p>
+        <p>React, TypeScript & JavaScript</p>
       </div>
 
       <a

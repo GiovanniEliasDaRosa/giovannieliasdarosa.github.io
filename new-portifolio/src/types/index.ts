@@ -22,7 +22,7 @@ export type Project = {
     src: string;
     alt: string;
   };
-  repository: {
+  repository?: {
     link: string;
     firstCommitDate: string;
     lastCommitDate: string;

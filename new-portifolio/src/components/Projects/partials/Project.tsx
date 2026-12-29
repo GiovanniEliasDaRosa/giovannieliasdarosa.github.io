@@ -68,22 +68,25 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
           </p>
         </div>
 
-        <div className={styles.repository}>
-          <div className={styles.repository_tittle}>
-            <p className={`icons github brands ${styles.repository_tittle_tittle}`}>Repository</p>
-            <p>{project.repository.commits} commits</p>
-          </div>
+        {project.repository ? (
+          <div className={styles.repository}>
+            <div className={styles.repository_tittle}>
+              <p className={`icons github brands ${styles.repository_tittle_tittle}`}>Repository</p>
+              <p>{project.repository.commits} commits</p>
+            </div>
 
-          <div className={styles.commits}>
-            <p>
-              <span>First commit</span>{" "}
-              <span>{formatDate(project.repository.firstCommitDate)}</span>
-            </p>
-            <p>
-              <span>Last commit</span> <span>{formatDate(project.repository.lastCommitDate)}</span>
-            </p>
+            <div className={styles.commits}>
+              <p>
+                <span>First commit</span>{" "}
+                <span>{formatDate(project.repository.firstCommitDate)}</span>
+              </p>
+              <p>
+                <span>Last commit</span>{" "}
+                <span>{formatDate(project.repository.lastCommitDate)}</span>
+              </p>
+            </div>
           </div>
-        </div>
+        ) : null}
 
         {project.collaborations ? (
           <div className={styles.collaborations}>
@@ -107,12 +110,15 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
         ) : null}
 
         <div className={styles.buttons}>
-          <a
-            href={project.repository.link + "?utm_medium=profile&utm_campaign=portfolio"}
-            className="no_default_styles icons  github brands"
-          >
-            View on Github
-          </a>
+          {/* If has a repository link */}
+          {project.repository == null ? null : (
+            <a
+              href={project.repository.link + "?utm_medium=profile&utm_campaign=portfolio"}
+              className="no_default_styles icons  github brands"
+            >
+              View on Github
+            </a>
+          )}
 
           {/* If has a deployment link */}
           {project.deployment == null ? null : (
