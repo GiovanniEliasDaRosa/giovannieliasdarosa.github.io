@@ -6,6 +6,8 @@ export default function Footer() {
       <p>
         Made with
         <span className={`icons nomargin brands react ${styles.react}`}>React</span>
+        and
+        <span className={`icons nomargin brands typescript`}>TypeScript</span>
       </p>
     </footer>
   );

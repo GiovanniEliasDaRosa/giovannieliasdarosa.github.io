@@ -37,12 +37,12 @@ function ThemeProvider({ children }: ThemeProviderProps) {
     document.documentElement.setAttribute("data-theme", selectedTheme);
 
     timeoutThemeTransitionRef.current = setTimeout(() => {
-      document.documentElement.setAttribute("data-chaging-theme", "false");
+      document.documentElement.setAttribute("data-changing-theme", "false");
     }, 750);
   }
 
   const updateThemeVisual = useCallback(() => {
-    document.documentElement.setAttribute("data-chaging-theme", "true");
+    document.documentElement.setAttribute("data-changing-theme", "true");
     // If don't support transition, and don't animate first transition, as is page changing colors
     if (!document.startViewTransition || !loadedRef.current) {
       updateThemeVisualTransition();

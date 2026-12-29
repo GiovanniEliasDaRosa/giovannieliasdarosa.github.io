@@ -50,9 +50,10 @@ export default function Skills() {
             <strong>React</strong>: Reusable components with state management and hooks
           </span>
         </li>
-        <li className="icons nomargin brands notion">
+        <li className="icons nomargin brands typescript">
           <span>
-            <strong>Notion</strong>: Sketchbook to write project ideas and roadmaps
+            <strong>TypeScript</strong>: Strongly typed JavaScript for building more reliable,
+            maintainable applications
           </span>
         </li>
       </ul>

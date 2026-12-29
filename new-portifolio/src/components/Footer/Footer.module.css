@@ -12,18 +12,19 @@
   text-align: center;
 }
 
-.footer .react {
+.footer :global(.icons) {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.footer .react::before {
-  font-size: 2rem;
+.footer :global(.icons)::before {
+  font-size: 1.5rem;
+  margin-right: 0.5ch;
 }
 
-.footer:hover .react::before {
-  animation: 2s spin cubic-bezier(0.8, 0.6, 0.4, 0.6) infinite;
+.react::before {
+  animation: 2s spin cubic-bezier(0.2, 0.4, 0.8, 0.6) infinite;
 }
 
 @keyframes spin {
@@ -33,8 +34,4 @@
   100% {
     rotate: 1turn;
   }
-}
-
-.footer .react::before {
-  margin-right: 0.5ch;
 }

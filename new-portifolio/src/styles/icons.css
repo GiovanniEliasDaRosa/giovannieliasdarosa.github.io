@@ -101,6 +101,10 @@
   content: "\e7d9";
 }
 
+.icons.typescript::before {
+  content: "\e840";
+}
+
 .icons.chevron_left::before {
   content: "\f053";
 }

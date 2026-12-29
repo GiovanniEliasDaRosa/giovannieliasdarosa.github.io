@@ -76,7 +76,8 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
 
           <div className={styles.commits}>
             <p>
-              <span>Fist commit</span> <span>{formatDate(project.repository.firstCommitDate)}</span>
+              <span>First commit</span>{" "}
+              <span>{formatDate(project.repository.firstCommitDate)}</span>
             </p>
             <p>
               <span>Last commit</span> <span>{formatDate(project.repository.lastCommitDate)}</span>
