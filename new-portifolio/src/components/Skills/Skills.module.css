@@ -18,10 +18,12 @@
   padding: 1em;
   border-radius: 1em;
   border: 0.125em solid var(--color-section-skills-outline);
+  text-align: left;
 }
 
 .skills li::before {
   font-size: 3rem;
+  flex: 0 0 3rem;
 }
 
 @media (width < 35em) {

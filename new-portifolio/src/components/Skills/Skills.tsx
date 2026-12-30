@@ -5,55 +5,54 @@ export default function Skills() {
     <section className={styles.skills} id="skills">
       <h2>Skills</h2>
       <ul>
-        <li className="icons nomargin brands html5">
-          <span>
-            <strong>HTML5</strong>: Clean, semantic and well structured
-          </span>
-        </li>
-        <li className="icons nomargin brands css">
-          <span>
-            <strong>CSS</strong>: Responsive and well structured, focused on UX/UI principles
-          </span>
-        </li>
-        <li className="icons nomargin brands square_js">
-          <span>
-            <strong>JS</strong>: Clean and organized, class based
-          </span>
-        </li>
-        <li className="icons nomargin brands git">
-          <span>
-            <strong>Git & GitHub</strong>: Version control and collaborative development
-          </span>
-        </li>
-        <li className="icons nomargin brands php">
-          <span>
-            <strong>PHP</strong>: Clean, organized, semantic and well structured
-          </span>
-        </li>
-        <li className="icons nomargin database">
-          <span>
-            <strong>MySQL</strong>: Data management and LucidChart to create diagrams
-          </span>
-        </li>
-        <li className="icons nomargin brands trello">
-          <span>
-            <strong>Trello</strong>: Organize tasks and enhance project management
-          </span>
-        </li>
-        <li className="icons nomargin brands figma">
-          <span>
-            <strong>Figma</strong>: Design prototypes, wireframes and mockups
-          </span>
-        </li>
         <li className="icons nomargin brands react">
           <span>
-            <strong>React</strong>: Reusable components with state management and hooks
+            <strong>React:</strong> Reusable UI components
           </span>
         </li>
         <li className="icons nomargin brands typescript">
           <span>
-            <strong>TypeScript</strong>: Strongly typed JavaScript for building more reliable,
-            maintainable applications
+            <strong>TypeScript:</strong> Static typing for frontend applications
+          </span>
+        </li>
+        <li className="icons nomargin brands javascript">
+          <span>
+            <strong>JavaScript:</strong> Application logic and interactivity
+          </span>
+        </li>
+        <li className="icons nomargin brands html5">
+          <span>
+            <strong>HTML5:</strong> Semantic markup for web pages
+          </span>
+        </li>
+        <li className="icons nomargin brands css">
+          <span>
+            <strong>CSS3:</strong> Responsive layouts
+          </span>
+        </li>
+        <li className="icons nomargin folder_tree">
+          <span>
+            <strong>Clean Code:</strong> Readable, maintainable code
+          </span>
+        </li>
+        <li className="icons nomargin wheelchair">
+          <span>
+            <strong>Accessibility (WCAG):</strong> Applying accessibility principles
+          </span>
+        </li>
+        <li className="icons nomargin server">
+          <span>
+            <strong>REST APIs:</strong> Consuming REST endpoints in frontend applications
+          </span>
+        </li>
+        <li className="icons nomargin chart_gantt">
+          <span>
+            <strong>Web Performance:</strong> Performance-aware loading and rendering
+          </span>
+        </li>
+        <li className="icons nomargin brands git">
+          <span>
+            <strong>Git & GitHub:</strong> Version control and collaboration
           </span>
         </li>
       </ul>

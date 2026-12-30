@@ -61,28 +61,28 @@
   content: "\e6a2";
 }
 
-.icons.square_js::before {
+.icons.javascript::before {
   content: "\f3b9";
 }
 
 .icons.git::before {
-  content: "\f1d3";
+  content: "\f841";
 }
 
-.icons.php::before {
-  content: "\f457";
+.icons.wheelchair::before {
+  content: "\f193";
 }
 
-.icons.database::before {
-  content: "\f1c0";
+.icons.folder_tree::before {
+  content: "\f802";
 }
 
-.icons.trello::before {
-  content: "\f181";
+.icons.server::before {
+  content: "\f233";
 }
 
-.icons.figma::before {
-  content: "\f799";
+.icons.chart_gantt::before {
+  content: "\e0e4";
 }
 
 .icons.github::before {
@@ -95,10 +95,6 @@
 
 .icons.react::before {
   content: "\f41b";
-}
-
-.icons.notion::before {
-  content: "\e7d9";
 }
 
 .icons.typescript::before {
