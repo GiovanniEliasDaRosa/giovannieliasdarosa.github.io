@@ -13,7 +13,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p>React, TypeScript & JavaScript</p>
+        <p>I build responsive, accessible web experiences with React and TypeScript.</p>
       </div>
 
       <a
