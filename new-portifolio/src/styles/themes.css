@@ -40,7 +40,7 @@
 
   --color-outline-section-projects-dots: hsla(0, 0%, 100%, 0.6);
   --color-filled-section-projects-dots: hsla(0, 0%, 100%, 1);
-  --color-fill-section-projects-dots-hover: hsl(208, 88%, 13%);
+  --color-fill-section-projects-dots-hover: hsl(208, 75%, 23%);
   --color-fill-section-projects-dots-selected: hsl(10, 10%, 90%);
   --color-fill-section-projects-dots-selected-changing: hsl(10, 60%, 80%);
 
@@ -100,8 +100,8 @@
   --color-bg-section-projects: hsl(204, 53%, 93%);
   --color-outline-section-projects-dots: hsla(0, 0%, 10%, 0.6);
   --color-filled-section-projects-dots: hsla(0, 0%, 10%, 1);
-  --color-fill-section-projects-dots-hover: hsl(207, 63%, 83%);
-  --color-fill-section-projects-dots-selected: hsl(12, 62%, 35%);
+  --color-fill-section-projects-dots-hover: hsl(207, 56%, 71%);
+  --color-fill-section-projects-dots-selected: hsl(12, 54%, 47%);
   --color-fill-section-projects-dots-selected-changing: hsl(11, 58%, 68%);
 
   --color-section-projects-button-bg: hsl(209, 64%, 34%);

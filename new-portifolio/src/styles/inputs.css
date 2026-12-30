@@ -8,15 +8,23 @@ a.no_default_styles {
 
 button,
 .button {
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button[data-reset-styles="true"] {
+  padding: 0;
+}
+
+button:not([data-reset-styles="true"]),
+.button {
   text-decoration: none;
   color: white;
 
-  font-size: 1rem;
   padding: 0.5em 1em;
   background-color: transparent;
   border: solid 0.125em var(--color-outlined-button);
   border-radius: 2em;
-  cursor: pointer;
 
   &:hover {
     background-color: var(--color-outlined-button-hover);

@@ -8,6 +8,7 @@
   overflow: hidden;
 
   position: relative;
+  padding-bottom: 0.5em;
 }
 
 .projects_div_scroll {
@@ -34,14 +35,14 @@
   width: fit-content;
 }
 
-.dots > span {
+.dots > button {
   width: 0.5em;
   height: 0.5em;
   background-color: transparent;
   border: solid 0.1em var(--color-outline-section-projects-dots);
   border-radius: 50%;
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
     background-color: var(--color-fill-section-projects-dots-hover);
   }
 }
@@ -102,7 +103,8 @@
   );
 }
 
-.projects button {
+.goleft,
+.goright {
   color: hsl(0, 0%, 90%);
   font-size: 1rem;
   padding: 0em;

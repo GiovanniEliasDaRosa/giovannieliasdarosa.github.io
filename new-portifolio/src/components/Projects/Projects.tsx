@@ -310,19 +310,22 @@ export default function Projects() {
           })}
         </div>
 
-        <div className={styles.dots}>
-          <div className={styles.selectedDot} ref={selectedDotsRef}></div>
-          {projects.map((_, i) => {
-            return (
-              <span
-                key={i}
-                onClick={() => clickStep(i)}
-                ref={(el) => {
-                  dotsRefs.current[i] = el;
-                }}
-              ></span>
-            );
-          })}
+        <div className={styles.dots} role="group" aria-label="Project navigation">
+          <div className={styles.selectedDot} ref={selectedDotsRef} aria-hidden="true" />
+
+          {projects.map((project, i) => (
+            <button
+              key={project.tittle}
+              type="button"
+              data-reset-styles="true"
+              aria-label={`Go to project ${i + 1}: ${project.tittle}`}
+              aria-current={index === i ? "true" : undefined}
+              onClick={() => clickStep(i)}
+              ref={(el) => {
+                dotsRefs.current[i] = el;
+              }}
+            />
+          ))}
         </div>
 
         {/* If no mobile, show buttons */}

@@ -69,6 +69,7 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
                 <a
                   href={item.link}
                   className={`no_default_styles button icons github brands ${styles.collaborations_link}`}
+                  key={item.link}
                 >
                   {item.collaborator} ({item.role})
                 </a>
@@ -84,7 +85,7 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
               href={project.repositoryLink + "?utm_medium=profile&utm_campaign=portfolio"}
               className="no_default_styles icons  github brands"
             >
-              View on Github
+              View on GitHub
             </a>
           )}
 
