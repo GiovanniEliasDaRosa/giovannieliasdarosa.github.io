@@ -8,12 +8,7 @@
       "src": "mine-sweeper.png",
       "alt": "Cover Image for MineSweeper on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/GiovanniEliasDaRosa/Minesweeper",
-      "firstCommitDate": "2024-03-01",
-      "lastCommitDate": "2024-03-05",
-      "commits": 14
-    },
+    "repositoryLink": "https://github.com/GiovanniEliasDaRosa/Minesweeper",
     "deployment": "https://giovannieliasdarosa.github.io/Minesweeper",
     "meta": {
       "role": "Solo",
@@ -29,12 +24,7 @@
       "src": "mystery-colors.png",
       "alt": "Cover Image for Mystery Colors on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/GiovanniEliasDaRosa/Mystery-Colors",
-      "firstCommitDate": "2024-10-23",
-      "lastCommitDate": "2026-02-06",
-      "commits": 12
-    },
+    "repositoryLink": "https://github.com/GiovanniEliasDaRosa/Mystery-Colors",
     "deployment": "https://giovannieliasdarosa.github.io/Mystery-Colors",
     "meta": {
       "role": "Solo",
@@ -50,12 +40,7 @@
       "src": "card-game.png",
       "alt": "Cover Image for Card Game on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/GiovanniEliasDaRosa/Card-Game",
-      "firstCommitDate": "2024-07-22",
-      "lastCommitDate": "2024-09-02",
-      "commits": 27
-    },
+    "repositoryLink": "https://github.com/GiovanniEliasDaRosa/Card-Game",
     "deployment": null,
     "meta": {
       "role": "Solo",
@@ -71,12 +56,7 @@
       "src": "to-do-list.png",
       "alt": "Cover Image for To Do List on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/GiovanniEliasDaRosa/To-Do-List",
-      "firstCommitDate": "2024-04-12",
-      "lastCommitDate": "2024-12-04",
-      "commits": 26
-    },
+    "repositoryLink": "https://github.com/GiovanniEliasDaRosa/To-Do-List",
     "deployment": "https://giovannieliasdarosa.github.io/To-Do-List",
     "meta": {
       "role": "Solo",
@@ -92,12 +72,7 @@
       "src": "audio-visualization.png",
       "alt": "Cover Image for Audio Visualization on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/GiovanniEliasDaRosa/Audio-Visualization",
-      "firstCommitDate": "2024-09-27",
-      "lastCommitDate": "2025-01-28",
-      "commits": 4
-    },
+    "repositoryLink": "https://github.com/GiovanniEliasDaRosa/Audio-Visualization",
     "deployment": null,
     "meta": {
       "role": "Solo",
@@ -113,12 +88,7 @@
       "src": "time-tracker.png",
       "alt": "Cover Image for Time Tracker on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/GiovanniEliasDaRosa/Time-Tracker",
-      "firstCommitDate": "2025-08-26",
-      "lastCommitDate": "2026-02-03",
-      "commits": 122
-    },
+    "repositoryLink": "https://github.com/GiovanniEliasDaRosa/Time-Tracker",
     "deployment": "https://addons.mozilla.org/en-US/firefox/addon/time-tracker-app/",
     "meta": {
       "role": "Solo",
@@ -129,17 +99,12 @@
     "tittle": "Quick Task",
     "description": "A team-built task management application with authentication, multiple lists, and CRUD operations. I contributed to the front end using React, JavaScript, HTML, and CSS, integrating it with a REST API documented in Swagger.",
     "tags": ["React", "JavaScript", "HTML", "CSS", "REST API", "Java", "Spring Boot", "MySQL"],
-    "type": "Real Project",
+    "type": "Team project",
     "image": {
       "src": "quick-task.png",
       "alt": "Cover Image for Quick Task on GitHub"
     },
-    "repository": {
-      "link": "https://github.com/TiagoCitranguloDaSilva/quick-task",
-      "firstCommitDate": "2026-02-24",
-      "lastCommitDate": "2026-07-15",
-      "commits": 118
-    },
+    "repositoryLink": "https://github.com/TiagoCitranguloDaSilva/quick-task",
     "collaborations": [
       {
         "collaborator": "Giovanni",
@@ -153,7 +118,7 @@
       }
     ],
     "meta": {
-      "role": "",
+      "role": "Front End",
       "year": 2026
     }
   },

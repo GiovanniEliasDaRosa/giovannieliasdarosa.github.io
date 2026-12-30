@@ -7,14 +7,6 @@ interface ProjectProps {
 }
 
 const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project({ project }, ref) {
-  function formatDate(date: string) {
-    return new Date(`${date} 00:00:00`).toLocaleString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  }
-
   const imagePath = `/assets/images/cover/resized/${project.image.src}`;
 
   const splitPath = imagePath.match(/(^\S+)(\.\w+$)/);
@@ -68,42 +60,18 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
           </p>
         </div>
 
-        {project.repository ? (
-          <div className={styles.repository}>
-            <div className={styles.repository_tittle}>
-              <p className={`icons github brands ${styles.repository_tittle_tittle}`}>Repository</p>
-              <p>{project.repository.commits} commits</p>
-            </div>
-
-            <div className={styles.commits}>
-              <p>
-                <span>First commit</span>{" "}
-                <span>{formatDate(project.repository.firstCommitDate)}</span>
-              </p>
-              <p>
-                <span>Last commit</span>{" "}
-                <span>{formatDate(project.repository.lastCommitDate)}</span>
-              </p>
-            </div>
-          </div>
-        ) : null}
-
         {project.collaborations ? (
           <div className={styles.collaborations}>
             <p className={`icons people_group ${styles.collaborations_tittle}`}>Collaborations</p>
 
             <div className={styles.collaborations_persons}>
               {project.collaborations.map((item) => (
-                <div className={styles.collaborations_person}>
-                  <p className={styles.collaborations_person_name}>{item.collaborator}</p>
-                  <p className={styles.collaborations_person_role}>{item.role}</p>
-                  <a
-                    href={item.link}
-                    className={`no_default_styles button icons github brands ${styles.collaborations_link}`}
-                  >
-                    Go to GitHub
-                  </a>
-                </div>
+                <a
+                  href={item.link}
+                  className={`no_default_styles button icons github brands ${styles.collaborations_link}`}
+                >
+                  {item.collaborator} ({item.role})
+                </a>
               ))}
             </div>
           </div>
@@ -111,9 +79,9 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
 
         <div className={styles.buttons}>
           {/* If has a repository link */}
-          {project.repository == null ? null : (
+          {project.repositoryLink == null ? null : (
             <a
-              href={project.repository.link + "?utm_medium=profile&utm_campaign=portfolio"}
+              href={project.repositoryLink + "?utm_medium=profile&utm_campaign=portfolio"}
               className="no_default_styles icons  github brands"
             >
               View on Github

@@ -22,12 +22,7 @@ export type Project = {
     src: string;
     alt: string;
   };
-  repository?: {
-    link: string;
-    firstCommitDate: string;
-    lastCommitDate: string;
-    commits: number;
-  };
+  repositoryLink?: string;
   deployment?: string | null;
   collaborations?: collaboration[];
   meta: {
