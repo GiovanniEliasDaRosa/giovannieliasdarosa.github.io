@@ -95,7 +95,7 @@ const Project = React.forwardRef<HTMLDivElement, ProjectProps>(function Project(
               href={project.deployment + "?utm_medium=profile&utm_campaign=portfolio"}
               className="no_default_styles icons  up_right_from_square"
             >
-              Live demo
+              {project.type == "Extension" ? "View on Mozilla Add-ons" : "Live demo"}
             </a>
           )}
         </div>
