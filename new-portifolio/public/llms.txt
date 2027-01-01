@@ -1,0 +1,32 @@
+# Giovanni Elias da Rosa
+
+> Portfólio de Giovanni Elias da Rosa, desenvolvedor Front-End júnior com foco em interfaces responsivas e acessíveis usando React, TypeScript e JavaScript.
+
+## Sobre
+
+Giovanni Elias da Rosa é um desenvolvedor Front-End júnior do Brasil. Tem experiência prática em desenvolvimento web, integração com APIs REST, trabalho em equipe e publicação de uma extensão para Firefox.
+
+## Competências
+
+- React
+- TypeScript
+- JavaScript
+- HTML5 e CSS3
+- Design responsivo
+- Acessibilidade web
+- Integração com APIs REST
+- Git e GitHub
+
+## Projetos em destaque
+
+- [Time Tracker](https://addons.mozilla.org/en-US/firefox/addon/time-tracker-app/): extensão para Firefox que acompanha o tempo em sites, com detecção de inatividade e importação e exportação de dados.
+- [Quick Task](https://github.com/TiagoCitranguloDaSilva/quick-task): projeto em equipe de gerenciamento de tarefas. Giovanni contribuiu no Front-End e na integração com uma API REST.
+- [Sonia Salzani Podiatry](https://sonia-salzani-podologa.vercel.app/): site responsivo desenvolvido com React e TypeScript, com contato via WhatsApp.
+- [MineSweeper](https://github.com/GiovanniEliasDaRosa/Minesweeper): jogo de Campo Minado com temas visuais e suporte a três idiomas.
+- [Mystery Colors](https://github.com/GiovanniEliasDaRosa/Mystery-Colors): jogo de lógica de cores.
+
+## Links
+
+- [Portfólio](https://giovannieliasdarosa.vercel.app/)
+- [GitHub](https://github.com/GiovanniEliasDaRosa)
+- [LinkedIn](https://www.linkedin.com/in/giovanni-elias/)
